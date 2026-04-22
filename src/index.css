@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fairweather:wght@300;400;700&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap');
 /* Brand fonts — SOUL by DAIR */
 @font-face {
   font-family: 'Headline Gothic ATF';
@@ -92,7 +91,7 @@
   html { scroll-behavior: smooth; }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Fairweather', 'Inter', serif;
+    font-family: 'Merriweather', 'Inter', serif;
     font-weight: 300;
     background-image:
       radial-gradient(ellipse at top, hsl(38 28% 49% / 0.06), transparent 60%),
@@ -104,9 +103,15 @@
 
 @layer utilities {
   .font-display { font-family: 'Headline Gothic ATF', 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
-  .font-serif-display { font-family: 'Fairweather', serif; font-weight: 700; }
-  .font-body { font-family: 'Fairweather', 'Inter', serif; font-weight: 300; }
+  .font-serif-display {
+  font-family: 'Merriweather', serif;
+  font-weight: 700;
+}
 
+.font-body {
+  font-family: 'Merriweather', 'Inter', serif;
+  font-weight: 300;
+}
   .text-gradient-gold {
     background: var(--gradient-gold);
     -webkit-background-clip: text;

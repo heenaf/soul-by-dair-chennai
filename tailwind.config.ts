@@ -70,10 +70,10 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        display: ["Headline Gothic ATF", "Bebas Neue", "sans-serif"],
-        serif: ["Fairweather", "serif"],
-        body: ["Fairweather", "Inter", "serif"],
-      },
+  display: ["Headline Gothic ATF", "Bebas Neue", "sans-serif"],
+  serif: ["Merriweather", "serif"],
+  body: ["Merriweather", "Inter", "serif"],
+},
       backgroundImage: {
         "gradient-gold": "var(--gradient-gold)",
         "gradient-vignette": "var(--gradient-vignette)",
