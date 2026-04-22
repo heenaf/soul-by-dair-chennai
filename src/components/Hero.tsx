@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import cinematicVideo from "@/assets/hero-cinematic.mp4";
 
@@ -165,16 +164,72 @@ const Hero = () => {
           transition={{ duration: 1.2, delay: 2.1, ease }}
           className="mt-8 flex w-full max-w-md flex-col flex-wrap items-center justify-center gap-3 sm:mt-10 sm:max-w-none sm:flex-row sm:gap-4"
         >
+          {/* Explore Menu Button */}
           <a
-            href="#menu"
-            className="group inline-flex w-full items-center justify-center gap-3 bg-gradient-gold px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-rangoon transition-all duration-500 hover:gold-glow sm:w-auto sm:px-8 sm:py-4 sm:text-[11px] sm:tracking-[0.35em]"
-          >
-            Explore Menu
-            <span className="transition-transform group-hover:translate-x-1">
-              →
-            </span>
-          </a>
+  href="#menu"
+  className="
+    group
+    relative
+    inline-flex
+    w-full
+    sm:w-auto
+    items-center
+    justify-center
+    gap-2
+    px-6
+    py-3.5
+    sm:px-8
+    sm:py-4
+    border
+    border-gold
+    bg-gradient-to-r
+    from-gold/95
+    via-gold
+    to-gold/90
+    text-rangoon
+    text-[10px]
+    sm:text-[11px]
+    font-semibold
+    uppercase
+    tracking-[0.3em]
+    transition-all
+    duration-500
+    hover:gold-glow
+    hover:scale-[1.02]
+    overflow-hidden
+  "
+>
+  <span
+    className="
+      absolute
+      inset-0
+      opacity-0
+      group-hover:opacity-100
+      transition-opacity
+      duration-500
+      bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.18),transparent)]
+      translate-x-[-100%]
+      group-hover:translate-x-[100%]
+    "
+  />
 
+  <span className="relative z-10">
+    Explore Menu
+  </span>
+
+  <span
+    className="
+      relative
+      z-10
+      transition-transform
+      duration-500
+      group-hover:translate-x-1
+    "
+  >
+    →
+  </span>
+</a>
+          {/* Order on Zomato Button */}
           <a
             href="https://zomato.onelink.me/xqzv/2y3rl5b8"
             className="inline-flex w-full items-center justify-center border border-gold/60 bg-rangoon/20 px-6 py-3.5 text-[10px] uppercase tracking-[0.3em] text-gold backdrop-blur-sm transition-all duration-500 hover:bg-gold/10 sm:w-auto sm:px-8 sm:py-4 sm:text-[11px] sm:tracking-[0.35em]"
