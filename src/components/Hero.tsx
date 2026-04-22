@@ -176,10 +176,10 @@ const Hero = () => {
           </a>
 
           <a
-            href="#about"
+            href="https://www.zomato.com/chennai/soul-by-dair-1-nungambakkam/order"
             className="inline-flex w-full items-center justify-center border border-gold/60 bg-rangoon/20 px-6 py-3.5 text-[10px] uppercase tracking-[0.3em] text-gold backdrop-blur-sm transition-all duration-500 hover:bg-gold/10 sm:w-auto sm:px-8 sm:py-4 sm:text-[11px] sm:tracking-[0.35em]"
           >
-            Our Story
+            Order on Zomato
           </a>
         </motion.div>
       </div>
