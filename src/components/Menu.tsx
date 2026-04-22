@@ -73,7 +73,8 @@ const Menu = () => {
           </p>
 
           <h2 className="font-serif text-4xl sm:text-5xl md:text-7xl text-celeste leading-tight">
-            Crafted with <span className="italic text-gradient-gold">flavour</span>
+            Crafted with{" "}
+            <span className="italic text-gradient-gold">flavour</span>
           </h2>
 
           <div className="gold-line w-24 mx-auto mt-6" />
@@ -130,13 +131,42 @@ const Menu = () => {
                 </div>
 
                 <div className="relative p-6 z-10 flex flex-col flex-1">
-                  <h3 className="font-display text-2xl sm:text-[30px] tracking-wider text-celeste mb-2 group-hover:text-gold transition-colors duration-500 min-h-[4rem] line-clamp-2">
+                  <h3
+                    className="
+                      font-display
+                      text-[1.55rem]
+                      sm:text-[2rem]
+                      md:text-[2.2rem]
+                      leading-tight
+                      tracking-wide
+                      text-celeste
+                      mb-2
+                      group-hover:text-gold
+                      transition-colors
+                      duration-500
+                      min-h-[4.8rem]
+                      line-clamp-2
+                    "
+                  >
                     {it.name}
                   </h3>
 
-                  <div className="h-px w-8 bg-gold/40 group-hover:w-16 group-hover:bg-gold transition-all duration-500 mb-4" />
+                  <div className="h-px w-8 bg-gold/40 group-hover:w-16 group-hover:bg-gold transition-all duration-500 mb-3" />
 
-                  <p className="text-xs sm:text-sm text-celeste/60 leading-relaxed mb-5 line-clamp-3 min-h-[3.5rem] flex-1">
+                  <p
+                    className="
+                      text-[11px]
+                      sm:text-[12px]
+                      md:text-[13px]
+                      text-celeste/60
+                      leading-relaxed
+                      mb-5
+                      line-clamp-3
+                      min-h-[3.2rem]
+                      flex-1
+                      tracking-[0.02em]
+                    "
+                  >
                     {it.desc}
                   </p>
 
@@ -154,55 +184,57 @@ const Menu = () => {
             ))}
           </motion.div>
         </AnimatePresence>
-      </div>
 
-      <AnimatePresence>
-        {orderFor && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-rangoon/80 backdrop-blur-sm"
-            onClick={() => setOrderFor(null)}
-          >
+        <AnimatePresence>
+          {orderFor && (
             <motion.div
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 20, opacity: 0 }}
-              transition={{ duration: 0.5, ease }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md bg-card border border-gold/40 p-8 cinematic-shadow"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-rangoon/80 backdrop-blur-sm"
+              onClick={() => setOrderFor(null)}
             >
-              <p className="text-[10px] tracking-[0.4em] uppercase text-gold mb-3">
-                Order
-              </p>
-
-              <h3 className="font-serif text-3xl text-celeste mb-2">
-                {orderFor.name}
-              </h3>
-
-              <p className="text-celeste/60 text-sm mb-8">{orderFor.desc}</p>
-
-              <a
-                href={ITEM_LINKS[orderFor.name] || ZOMATO}
-                target="_blank"
-                rel="noreferrer"
-                className="block w-full text-center py-4 bg-gradient-gold text-rangoon text-[11px] tracking-[0.35em] uppercase font-semibold hover:gold-glow transition-all"
+              <motion.div
+                initial={{ y: 30, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: 20, opacity: 0 }}
+                transition={{ duration: 0.5, ease }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-md bg-card border border-gold/40 p-8 cinematic-shadow"
               >
-                Order on Zomato
-              </a>
+                <p className="text-[10px] tracking-[0.4em] uppercase text-gold mb-3">
+                  Order
+                </p>
 
-              <button
-                onClick={() => setOrderFor(null)}
-                className="absolute top-4 right-4 text-celeste/60 hover:text-gold text-xl"
-                aria-label="Close"
-              >
-                ×
-              </button>
+                <h3 className="font-serif text-3xl text-celeste mb-2">
+                  {orderFor.name}
+                </h3>
+
+                <p className="text-celeste/60 text-sm mb-8">
+                  {orderFor.desc}
+                </p>
+
+                <a
+                  href={ITEM_LINKS[orderFor.name] || ZOMATO}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block w-full text-center py-4 bg-gradient-gold text-rangoon text-[11px] tracking-[0.35em] uppercase font-semibold hover:gold-glow transition-all"
+                >
+                  Order on Zomato
+                </a>
+
+                <button
+                  onClick={() => setOrderFor(null)}
+                  className="absolute top-4 right-4 text-celeste/60 hover:text-gold text-xl"
+                  aria-label="Close"
+                >
+                  ×
+                </button>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </div>
     </section>
   );
 };

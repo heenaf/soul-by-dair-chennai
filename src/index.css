@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap');
+
 /* Brand fonts — SOUL by DAIR */
 @font-face {
   font-family: 'Headline Gothic ATF';
@@ -11,15 +12,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* SOUL by DAIR — cinematic dark futuristic theme
-   Brand colors:
-     Shadow      #a08a5a (gold-bronze)  -> primary
-     Rangoon Grn #1a1c14 (deep ink)     -> background
-     Celeste     #d6dada (cool ivory)   -> foreground
-     Aths Spec   #eee4d1 (warm cream)   -> accent-warm
-     Sandstone   #a99989 (muted taupe)  -> muted accent
-*/
 
 @layer base {
   :root {
@@ -54,121 +46,93 @@
 
     --radius: 0.25rem;
 
-    /* SOUL palette tokens */
     --shadow-gold: 38 28% 49%;
     --rangoon: 60 14% 9%;
     --celeste: 180 5% 85%;
     --aths: 35 45% 88%;
     --sandstone: 28 13% 60%;
-
-    /* Cinematic gradients & shadows */
-    --gradient-vignette: radial-gradient(ellipse at center, transparent 0%, hsl(var(--rangoon) / 0.7) 70%, hsl(var(--rangoon)) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(var(--shadow-gold)) 0%, hsl(var(--primary-glow)) 50%, hsl(var(--shadow-gold)) 100%);
-    --gradient-fade-bottom: linear-gradient(180deg, transparent 0%, hsl(var(--rangoon)) 100%);
-    --shadow-glow-gold: 0 0 60px hsl(var(--shadow-gold) / 0.35);
-    --shadow-cinematic: 0 30px 80px -20px hsl(0 0% 0% / 0.8);
-
-    --transition-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
-
-    --sidebar-background: 60 14% 9%;
-    --sidebar-foreground: 180 5% 85%;
-    --sidebar-primary: 38 28% 49%;
-    --sidebar-primary-foreground: 60 14% 9%;
-    --sidebar-accent: 60 10% 16%;
-    --sidebar-accent-foreground: 180 5% 85%;
-    --sidebar-border: 38 18% 22%;
-    --sidebar-ring: 38 28% 49%;
   }
 
-  .dark { /* same as root — site is permanently cinematic dark */
-    --background: 60 14% 9%;
-    --foreground: 180 5% 85%;
+  * {
+    @apply border-border;
   }
-}
 
-@layer base {
-  * { @apply border-border; }
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-synthesis: none;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Merriweather', 'Inter', serif;
-    font-weight: 300;
+
+    /* MUCH better fallback for iOS */
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'SF Pro Display',
+      'Segoe UI',
+      sans-serif;
+
+    font-weight: 400;
+
     background-image:
-      radial-gradient(ellipse at top, hsl(38 28% 49% / 0.06), transparent 60%),
-      radial-gradient(ellipse at bottom, hsl(38 28% 49% / 0.04), transparent 60%);
+      radial-gradient(
+        ellipse at top,
+        hsl(38 28% 49% / 0.06),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at bottom,
+        hsl(38 28% 49% / 0.04),
+        transparent 60%
+      );
+
     background-attachment: fixed;
   }
-  ::selection { background: hsl(var(--shadow-gold) / 0.4); color: hsl(var(--celeste)); }
+
+  ::selection {
+    background: hsl(var(--shadow-gold) / 0.4);
+    color: hsl(var(--celeste));
+  }
 }
 
 @layer utilities {
-  .font-display { font-family: 'Headline Gothic ATF', 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
+  /* iOS-safe display font */
+  .font-display {
+    font-family:
+      'Headline Gothic ATF',
+      'Bebas Neue',
+      -apple-system,
+      BlinkMacSystemFont,
+      'SF Pro Display',
+      sans-serif;
+
+    letter-spacing: 0.02em;
+    font-weight: 500;
+  }
+
   .font-serif-display {
-  font-family: 'Merriweather', serif;
-  font-weight: 700;
-}
+    font-family:
+      'Merriweather',
+      'Times New Roman',
+      Georgia,
+      serif;
 
-.font-body {
-  font-family: 'Merriweather', 'Inter', serif;
-  font-weight: 300;
-}
-  .text-gradient-gold {
-    background: var(--gradient-gold);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-weight: 700;
   }
 
-  .vignette::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: var(--gradient-vignette);
-  }
+  .font-body {
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'SF Pro Text',
+      sans-serif;
 
-  .gold-line {
-    background: linear-gradient(90deg, transparent, hsl(var(--shadow-gold)), transparent);
-    height: 1px;
-  }
-
-  .cinematic-shadow { box-shadow: var(--shadow-cinematic); }
-  .gold-glow { box-shadow: var(--shadow-glow-gold); }
-
-  /* Smoke / steam */
-  @keyframes smoke {
-    0% { transform: translateY(0) scale(1); opacity: 0; }
-    20% { opacity: 0.5; }
-    100% { transform: translateY(-120px) scale(1.6); opacity: 0; }
-  }
-  .smoke { animation: smoke 6s ease-out infinite; }
-
-  @keyframes float-y {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
-  .float-y { animation: float-y 6s ease-in-out infinite; }
-
-  @keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
-  }
-  .shimmer-text {
-    background: linear-gradient(90deg, hsl(var(--shadow-gold)) 0%, hsl(var(--primary-glow)) 50%, hsl(var(--shadow-gold)) 100%);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shimmer 6s linear infinite;
-  }
-
-  .grain::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.06;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' /></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+    font-weight: 400;
   }
 }
